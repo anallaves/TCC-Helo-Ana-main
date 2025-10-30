@@ -82,6 +82,7 @@ require_once __DIR__ . '/partials.php';
                         </a>
                     <?php endforeach; ?>
                 </div>
+                
             </div>
             
             <div class="mascot-section">

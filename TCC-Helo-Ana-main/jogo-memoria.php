@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/partials.php';
+
 // Configurações do site
 $site_config = [
     'title' => 'Jogo da Memória - PositiveSense',
@@ -14,16 +16,25 @@ $nav_items = [
     ['url' => 'login.php', 'label' => 'Conta']
 ];
 
-$footer_links = [
-    'Início' => [
-        ['label' => 'Home', 'url' => 'inicial.php']
+$footer_sections = [
+    [
+        'title' => 'Início',
+        'links' => [
+            ['label' => 'Home', 'url' => 'inicial.php']
+        ]
     ],
-    'Sobre nós' => [
-        ['label' => 'Nossos serviços', 'url' => 'sobre.php']
+    [
+        'title' => 'Sobre nós',
+        'links' => [
+            ['label' => 'Nossos serviços', 'url' => 'sobre.php']
+        ]
     ],
-    'Suporte' => [
-        ['label' => 'Telefones', 'url' => '#'],
-        ['label' => 'Chat', 'url' => '#']
+    [
+        'title' => 'Suporte',
+        'links' => [
+            ['label' => 'Telefones', 'url' => '#'],
+            ['label' => 'Chat', 'url' => '#']
+        ]
     ]
 ];
 
@@ -32,8 +43,6 @@ $social_media = [
     ['icon' => 'img/email.png', 'url' => '#', 'title' => 'Email'],
     ['icon' => 'img/spotify.png', 'url' => '#', 'title' => 'Spotify']
 ];
-
-require_once __DIR__ . '/partials.php';
 ?>
 
 <!DOCTYPE html>
@@ -43,6 +52,7 @@ require_once __DIR__ . '/partials.php';
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="<?php echo htmlspecialchars($site_config['description']); ?>">
     <title><?php echo htmlspecialchars($site_config['title']); ?></title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/jogo-memoria.css">
 </head>
@@ -107,6 +117,6 @@ require_once __DIR__ . '/partials.php';
 
     <script src="js/jogo-memoria.js"></script>
 
-    <?php render_footer($footer_links, $social_media, $site_config['year']); ?>
+    <?php render_footer($footer_sections, $social_media, $site_config['year']); ?>
 </body>
 </html>
